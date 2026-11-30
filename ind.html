@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SaltyRides Bike Rentals · Surathkal, Mangaluru (near NITK)</title>
+<meta name="description" content="Rent a KTM Duke 200, Yamaha R15 V4, TVS Apache, Pulsar NS200 or a scooty near NIT Karnataka, Surathkal. Simple daily pricing, helmet included, book on WhatsApp." />
+<meta name="theme-color" content="#0B6E7E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --sand:#FFF7EC; --sand-2:#F6E7CF; --line:rgba(15,30,36,.10);
+    --ocean:#0B6E7E; --ocean-d:#075261; --deep:#06323C;
+    --sun:#FFC23D; --coral:#E4572E; --ink:#0F1E24; --muted:#56676C;
+    --r:20px; --shadow:0 12px 32px rgba(6,50,60,.10); --shadow-lg:0 24px 60px rgba(6,50,60,.18);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Outfit',system-ui,sans-serif;color:var(--ink);background:var(--sand);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3,.brand-name{font-family:'Bricolage Grotesque',sans-serif;letter-spacing:-.02em;line-height:1.05}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  .wrap{width:min(1180px,92%);margin-inline:auto}
+  .eyebrow{display:inline-flex;align-items:center;gap:.5rem;font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ocean)}
+  .eyebrow svg{width:14px;height:14px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-height:50px;padding:0 1.5rem;border-radius:999px;font:600 1rem 'Outfit',sans-serif;border:1px solid transparent;cursor:pointer;transition:transform .2s ease, box-shadow .2s ease, background .2s ease}
+  .btn:hover{transform:translateY(-2px)}
+  .btn svg{width:20px;height:20px}
+  .btn-wa{background:#25D366;color:#073B22;box-shadow:0 8px 20px rgba(37,211,102,.30)}
+  .btn-wa:hover{box-shadow:0 12px 28px rgba(37,211,102,.40)}
+  .btn-ghost{background:#fff;color:var(--ink);border-color:var(--line)}
+  .btn-ghost:hover{box-shadow:var(--shadow)}
+
+  /* NAV */
+  nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s, box-shadow .3s}
+  nav.scrolled{background:rgba(255,247,236,.92);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.9rem 0}
+  .brand{display:flex;align-items:center;gap:.6rem}
+  .brand-mark{width:40px;height:40px;border-radius:12px;background:var(--ocean);display:grid;place-items:center}
+  .brand-mark svg{width:24px;height:24px}
+  .brand-name{font-size:1.35rem;font-weight:800;display:block}
+  .brand-name span{color:var(--coral)}
+  .brand-sub{display:block;font-size:.62rem;font-weight:700;letter-spacing:.3em;color:var(--ocean);margin-top:2px}
+  .nav-links{display:flex;gap:2rem;font-weight:500;font-size:.95rem}
+  .nav-links a{color:var(--muted)} .nav-links a:hover{color:var(--ink)}
+  .nav-cta{min-height:44px;padding:0 1.1rem;font-size:.92rem}
+  @media(max-width:760px){.nav-links{display:none}}
+
+  /* HERO */
+  .hero{position:relative;padding:8.5rem 0 9rem;background:
+      radial-gradient(circle at 84% 20%, rgba(255,194,61,.95) 0 80px, rgba(255,194,61,.22) 81px 150px, transparent 151px),
+      linear-gradient(180deg,#FFE0C2 0%,#FFEFDD 50%,var(--sand) 100%);overflow:hidden}
+  .hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:3.5rem;align-items:center;position:relative;z-index:2}
+  @media(max-width:920px){.hero-grid{grid-template-columns:1fr}}
+  .mega{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(3.2rem,8.5vw,7rem);line-height:.9;letter-spacing:-.045em;color:var(--ocean);margin:.9rem 0 .7rem}
+  .hero h1{font-size:clamp(1.7rem,3.6vw,2.7rem);font-weight:700;color:var(--ink)}
+  .lead{font-size:1.12rem;color:var(--muted);max-width:34rem;margin:1.1rem 0 2rem}
+  .cta-row{display:flex;flex-wrap:wrap;gap:.8rem}
+  .ticks{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;margin-top:2rem;font-size:.95rem;font-weight:500;color:var(--ink)}
+  .ticks span{display:inline-flex;align-items:center;gap:.45rem}
+  .ticks svg{width:18px;height:18px;flex:none}
+  .price-card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:2rem;box-shadow:var(--shadow-lg);position:relative}
+  .pill{display:inline-block;background:#FFF1CF;color:#7A5200;font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:.35rem .75rem;border-radius:999px}
+  .price-card .from{margin-top:1.1rem;color:var(--muted);font-size:.95rem}
+  .price-card .big{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:3.6rem;line-height:1;color:var(--ink)}
+  .price-card .big small{font-family:'Outfit',sans-serif;font-size:1rem;font-weight:500;color:var(--muted)}
+  .rows{margin-top:1.4rem;border-top:1px solid var(--line)}
+  .rows div{display:flex;justify-content:space-between;gap:1rem;padding:.8rem 0;border-bottom:1px solid var(--line);font-size:.97rem}
+  .rows div span:first-child{color:var(--muted)}
+  .rows b{font-weight:600}
+  .price-card .btn{width:100%;margin-top:1.4rem}
+  .call-line{display:block;text-align:center;margin-top:.8rem;font-size:.92rem;color:var(--muted)}
+  .call-line a{color:var(--ocean);font-weight:600}
+  .call-line a:hover{text-decoration:underline}
+  .waves{position:absolute;left:0;right:0;bottom:-2px;z-index:1;line-height:0}
+  .waves svg{width:200%;height:120px;animation:drift 16s linear infinite}
+  .waves .w2{position:absolute;bottom:0;left:0;animation-duration:24s;animation-direction:reverse;opacity:.45}
+  @keyframes drift{to{transform:translateX(-50%)}}
+
+  /* FLEET */
+  #fleet{background:linear-gradient(180deg,var(--ocean) 0%,var(--ocean-d) 100%);color:#fff;padding:5rem 0 5.5rem}
+  .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem 3rem;flex-wrap:wrap;margin-bottom:2rem}
+  #fleet .eyebrow{color:var(--sun)}
+  .sec-head h2{font-size:clamp(2.1rem,4.5vw,3.2rem);font-weight:800;margin-top:.5rem}
+  .sec-head p{color:#D6EEF1;max-width:25rem}
+  .filters{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.6rem}
+  .filters button{font:600 .95rem 'Outfit',sans-serif;min-height:44px;padding:0 1.25rem;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;cursor:pointer;transition:.2s}
+  .filters button:hover{background:rgba(255,255,255,.12)}
+  .filters button.on{background:#fff;color:var(--ink);border-color:#fff}
+  .track{display:flex;gap:1.25rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:.4rem .2rem 1.4rem;scrollbar-width:none}
+  .track::-webkit-scrollbar{display:none}
+  .card{flex:0 0 clamp(272px,31%,360px);scroll-snap-align:start;background:#fff;color:var(--ink);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 14px 34px rgba(0,0,0,.18);transition:transform .25s ease, box-shadow .25s ease}
+  .card:hover{transform:translateY(-6px);box-shadow:0 22px 48px rgba(0,0,0,.24)}
+  .card.hide{display:none}
+  .pic{aspect-ratio:4/3;position:relative;overflow:hidden;background:#E9EEF0}
+  .pic img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+  .card:hover .pic img{transform:scale(1.04)}
+  .badge{position:absolute;top:12px;left:12px;background:rgba(255,255,255,.94);color:var(--ink);font-size:.7rem;font-weight:700;letter-spacing:.08em;padding:.3rem .65rem;border-radius:999px}
+  .deal{position:absolute;top:12px;right:12px;background:var(--sun);color:#3D2A00;font-size:.7rem;font-weight:700;letter-spacing:.06em;padding:.3rem .65rem;border-radius:999px}
+  .card-body{padding:1.15rem 1.25rem 1.3rem;display:flex;flex-direction:column;gap:.7rem;flex:1}
+  .card h3{font-size:1.3rem;font-weight:700}
+  .specs{display:flex;gap:.4rem;flex-wrap:wrap}
+  .specs span{font-size:.78rem;color:var(--muted);background:#F3F5F6;padding:.25rem .6rem;border-radius:8px;font-weight:500}
+  .price-row{display:flex;justify-content:space-between;align-items:flex-end;gap:.8rem;margin-top:auto;padding-top:.9rem;border-top:1px solid var(--line)}
+  .price{font-family:'Bricolage Grotesque',sans-serif;font-size:1.85rem;font-weight:800;line-height:1}
+  .price small{font-family:'Outfit',sans-serif;font-size:.85rem;font-weight:500;color:var(--muted)}
+  .onroad{font-size:.75rem;color:var(--muted);margin-top:.3rem}
+  .book{display:inline-flex;align-items:center;gap:.35rem;min-height:42px;padding:0 1.1rem;background:var(--ink);color:#fff;border-radius:999px;font-weight:600;font-size:.9rem;white-space:nowrap;transition:background .2s}
+  .book:hover{background:var(--ocean)}
+  .book svg{width:16px;height:16px}
+  .car-ctrl{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:.4rem}
+  .dots{display:flex;gap:.45rem}
+  .dots button{width:9px;height:9px;border-radius:999px;border:0;background:rgba(255,255,255,.35);cursor:pointer;transition:.3s;padding:0}
+  .dots button.on{width:28px;background:var(--sun)}
+  .arrows{display:flex;gap:.6rem}
+  .arrows button{width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;cursor:pointer;display:grid;place-items:center;transition:.2s}
+  .arrows button:hover{background:#fff;color:var(--ink)}
+  .arrows svg{width:20px;height:20px}
+  .note{font-size:.84rem;color:#C9E4E8;margin-top:1.4rem}
+
+  /* CONTACT */
+  #contact{background:var(--deep);color:#EAF4F5;padding:3.5rem 0}
+  .contact-in{display:grid;grid-template-columns:1fr 2fr;gap:2rem;align-items:center}
+  @media(max-width:860px){.contact-in{grid-template-columns:1fr}}
+  .contact-in h2{font-size:clamp(1.7rem,3vw,2.3rem);font-weight:800;color:#fff}
+  .contact-in p{color:#A9C2C7;margin-top:.5rem}
+  .c-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.9rem}
+  @media(max-width:640px){.c-grid{grid-template-columns:1fr}}
+  .c-card{display:flex;align-items:center;gap:.85rem;padding:1.05rem 1.1rem;border:1px solid rgba(255,255,255,.12);border-radius:16px;transition:.2s;min-width:0}
+  .c-card:hover{border-color:rgba(255,255,255,.35);background:rgba(255,255,255,.04)}
+  .c-ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;flex:none}
+  .c-ic svg{width:22px;height:22px}
+  .c-card small{display:block;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:#8FAAB0}
+  .c-card b{display:block;font-weight:600;font-size:.98rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  footer{background:var(--deep);color:#8FAAB0;border-top:1px solid rgba(255,255,255,.08);padding:1.4rem 0 1.6rem;font-size:.85rem}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.8rem 2rem}
+  footer .credits{font-size:.74rem;max-width:60rem}
+  footer a{text-decoration:underline}
+
+  .fab{position:fixed;right:20px;bottom:20px;z-index:60;width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.25);transition:transform .2s}
+  .fab:hover{transform:scale(1.07)}
+  .fab svg{width:30px;height:30px}
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease, transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2S21.8 6.6 21.8 12 17.4 21.8 12 21.8zM12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.4 12-12S18.6 0 12 0z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#0B6E7E"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.6" fill="currentColor"/></symbol>
+</svg>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="wrap nav-in">
+    <a href="#" class="brand" aria-label="SaltyRides Bike Rentals home">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 15c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2" fill="none" stroke="#FFC23D" stroke-width="2.2" stroke-linecap="round"/><path d="M2 19.5c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".7"/><circle cx="16.5" cy="7" r="3.2" fill="#FFC23D"/></svg></span>
+      <span><span class="brand-name">Salty<span>Rides</span></span><span class="brand-sub">BIKE RENTALS</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="#fleet">Bikes</a>
+      <a href="#fleet" data-jump="scooty">Scooties</a>
+      <a href="#contact">Contact</a>
+      <a class="js-call" href="#"><span class="js-phone">—</span></a>
+    </div>
+    <a class="btn btn-wa nav-cta js-wa" href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Book now</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow"><svg><use href="#i-pin"/></svg>Surathkal · Mangaluru · Near NITK</div>
+      <div class="mega">BIKE RENTALS</div>
+      <h1>Beach runs on your schedule.</h1>
+      <p class="lead">KTM, Yamaha, TVS Apache, Pulsar and easy scooties, ready right next to campus. Pick one up, catch the Panambur sunset, and ride back on time.</p>
+      <div class="cta-row">
+        <a class="btn btn-wa js-wa" href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Book on WhatsApp</a>
+        <a class="btn btn-ghost" href="#fleet">View all rides</a>
+      </div>
+      <div class="ticks">
+        <span><svg><use href="#i-check"/></svg>Helmet included</span>
+        <span><svg><use href="#i-check"/></svg>Pickup near NITK</span>
+        <span><svg><use href="#i-check"/></svg>Serviced before every ride</span>
+      </div>
+    </div>
+
+    <aside class="price-card" aria-label="Starting prices">
+      <span class="pill">Student favourite</span>
+      <p class="from">Scooties from</p>
+      <div class="big" id="heroMin">₹—<small> /day</small></div>
+      <div class="rows">
+        <div><span>Bikes from</span><b id="heroBikeMin">₹—/day</b></div>
+        <div><span>Booking</span><b>2 minutes on WhatsApp</b></div>
+        <div><span>Pickup</span><b>Near NITK Surathkal</b></div>
+      </div>
+      <a class="btn btn-wa js-wa" href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Check availability</a>
+      <span class="call-line">or call <a class="js-call" href="#"><span class="js-phone">—</span></a></span>
+    </aside>
+  </div>
+
+  <div class="waves" aria-hidden="true">
+    <svg class="w2" viewBox="0 0 2880 120" preserveAspectRatio="none"><path fill="#0B6E7E" d="M0 60 Q 180 15 360 60 T 720 60 T 1080 60 T 1440 60 T 1800 60 T 2160 60 T 2520 60 T 2880 60 V120 H0Z"/></svg>
+    <svg viewBox="0 0 2880 120" preserveAspectRatio="none"><path fill="#0B6E7E" d="M0 80 Q 240 35 480 80 T 960 80 T 1440 80 T 1920 80 T 2400 80 T 2880 80 V120 H0Z"/></svg>
+  </div>
+</header>
+
+<!-- FLEET -->
+<section id="fleet">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <div class="eyebrow">The lineup</div>
+        <h2>Choose your ride.</h2>
+      </div>
+      <p>Simple daily pricing based on the Mangaluru on-road price. Fuel not included.</p>
+    </div>
+
+    <div class="filters reveal" role="group" aria-label="Filter rides">
+      <button class="on" data-f="all">All rides</button>
+      <button data-f="bike">Bikes</button>
+      <button data-f="scooty">Scooties</button>
+    </div>
+
+    <div class="reveal">
+      <div class="track" id="track"></div>
+      <div class="car-ctrl">
+        <div class="dots" id="dots"></div>
+        <div class="arrows">
+          <button id="prev" aria-label="Previous ride"><svg style="transform:rotate(180deg)"><use href="#i-arrow"/></svg></button>
+          <button id="next" aria-label="Next ride"><svg><use href="#i-arrow"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <p class="note">Prices are per 24 hours. Rates may vary on weekends and during fests.</p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap contact-in">
+    <div>
+      <h2>Ready to ride?</h2>
+      <p>Message us with the ride and dates you want. We reply fast.</p>
+    </div>
+    <div class="c-grid">
+      <a class="c-card js-wa" href="#" target="_blank" rel="noopener">
+        <span class="c-ic" style="background:#25D366;color:#073B22"><svg><use href="#i-wa"/></svg></span>
+        <span style="min-width:0"><small>WhatsApp</small><b id="waText">—</b></span>
+      </a>
+      <a class="c-card js-call" href="#">
+        <span class="c-ic" style="background:#E6F4F6"><svg viewBox="0 0 24 24" fill="none" stroke="#0B6E7E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>
+        <span style="min-width:0"><small>Call</small><b class="js-phone">—</b></span>
+      </a>
+      <a class="c-card" id="mailLink" href="#">
+        <span class="c-ic" style="background:#FFC23D"><svg viewBox="0 0 24 24" fill="none" stroke="#3D2A00" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+        <span style="min-width:0"><small>Email</small><b id="mailText">—</b></span>
+      </a>
+      <a class="c-card" id="igLink" href="#" target="_blank" rel="noopener">
+        <span class="c-ic" style="background:linear-gradient(45deg,#FEDA75,#FA7E1E,#D62976,#962FBF)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#fff"/></svg></span>
+        <span style="min-width:0"><small>Instagram</small><b id="igText">—</b></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr"></span> <b style="color:#EAF4F5;letter-spacing:.06em">SALTYRIDES BIKE RENTALS</b> · Surathkal, Mangaluru</span>
+    <span class="credits">Photos (cropped). Unsplash: Gowtham AGM (Duke 200), Siddhardha Babu (R15 V4), Topique SL (NS200), Zoshua Colah (Activa).
+      Wikimedia Commons: OffPoynt (RTR 200 4V, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>), Gannu03 (RTR 160 4V, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>), SnapMeUp (Jupiter, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), M15s09 (Dio, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>).</span>
+  </div>
+</footer>
+
+<a class="fab js-wa" href="#" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" style="color:#073B22"><svg><use href="#i-wa"/></svg></a>
+
+<script>
+/* ================= EDIT THESE ================= */
+const CONFIG = {
+  whatsapp: "917760830244",          // country code + number, no + or spaces
+  phone:    "+917760830244",         // used for the Call buttons
+  email:    "hello@saltyrides.in",
+  instagram:"saltyrides_x7"
+};
+
+/* Rent = 1% of the Mangaluru on-road price (base variant, BikeWale, Dec 2026),
+   except where rentFixed is set (Honda Dio is the ₹600 student deal).
+   Every photo was checked by eye to be the right model.
+   To use your own photos instead, set img to "images/<name>.jpg". */
+const U = (id, crop="") => `https://images.unsplash.com/${id}?w=900&h=675&fit=crop&q=80${crop}`;
+const C = file => `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(file)}?width=960`;
+const FLEET = [
+  { name:"KTM Duke 200",          type:"bike",   img:U("photo-1684798782774-f423e83f0a24","&crop=focalpoint&fp-x=0.5&fp-y=0.5"), onroad:258346, specs:["199.5cc","Naked","ABS"] },
+  { name:"Yamaha R15 V4",         type:"bike",   img:U("photo-1638013748568-6f2f46b3027d","&crop=focalpoint&fp-x=0.5&fp-y=0.76&fp-z=1.7"), onroad:235741, specs:["155cc","Supersport","Dual-channel ABS"] },
+  { name:"TVS Apache RTR 200 4V", type:"bike",   img:C("TVS_Apache_RTR_200_4V_Front-Right_Profile.jpg"), pos:"50% 55%", onroad:189156, specs:["197.75cc","Dual-channel ABS","Ride modes"] },
+  { name:"Bajaj Pulsar NS200",    type:"bike",   img:U("photo-1721461043344-9fb9bd5fbdf3"), onroad:176772, specs:["199.5cc","Naked","ABS"] },
+  { name:"TVS Apache RTR 160 4V", type:"bike",   img:C("TVS_Apache_RTR_160_4V_(53416).jpg"), pos:"50% 60%", onroad:158576, specs:["159.7cc","Street","ABS"] },
+  { name:"Honda Activa 6G",       type:"scooty", img:U("photo-1748344640450-f628289d152d","&crop=focalpoint&fp-x=0.5&fp-y=0.75"), onroad:98491, specs:["110cc","Automatic","Underseat storage"] },
+  { name:"TVS Jupiter",           type:"scooty", img:C("TVS_Jupiter_Scooter.jpg"), pos:"50% 60%", onroad:97536, specs:["110cc","Automatic","Comfy for two"] },
+  { name:"Honda Dio",             type:"scooty", img:C("2016_Honda_Dio_in_TN.jpg"), pos:"50% 45%", onroad:94422, rentFixed:600, specs:["110cc","Automatic","Sporty"] }
+];
+/* ============================================== */
+
+const inr = n => "₹" + n.toLocaleString("en-IN");
+const rent = v => v.rentFixed ?? Math.round(v.onroad * 0.01);
+const waLink = msg => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
+
+// Contacts
+document.querySelectorAll(".js-wa").forEach(a => a.href = waLink("Hi SaltyRides! I'd like to rent a ride."));
+const prettyPhone = "+" + CONFIG.whatsapp.replace(/^(\d{2})(\d{5})(\d+)/, "$1 $2 $3");
+document.getElementById("waText").textContent = prettyPhone;
+document.querySelectorAll(".js-call").forEach(a => a.href = "tel:" + CONFIG.phone);
+document.querySelectorAll(".js-phone").forEach(el => el.textContent = prettyPhone);
+document.getElementById("mailLink").href = "mailto:" + CONFIG.email;
+document.getElementById("mailText").textContent = CONFIG.email;
+document.getElementById("igLink").href = "https://instagram.com/" + CONFIG.instagram;
+document.getElementById("igText").textContent = "@" + CONFIG.instagram;
+document.getElementById("yr").textContent = new Date().getFullYear();
+
+// Hero prices
+const scootMin = Math.min(...FLEET.filter(v => v.type === "scooty").map(rent));
+const bikeMin  = Math.min(...FLEET.filter(v => v.type === "bike").map(rent));
+document.getElementById("heroMin").innerHTML = inr(scootMin) + "<small> /day</small>";
+document.getElementById("heroBikeMin").textContent = inr(bikeMin) + "/day";
+
+// Build cards
+const track = document.getElementById("track");
+track.innerHTML = FLEET.map(v => `
+  <article class="card" data-type="${v.type}">
+    <div class="pic">
+      <span class="badge">${v.type === "scooty" ? "SCOOTY" : "BIKE"}</span>
+      ${v.rentFixed ? '<span class="deal">STUDENT DEAL</span>' : ''}
+      <img src="${v.img}" alt="${v.name}" loading="lazy" style="object-position:${v.pos || '50% 50%'}">
+    </div>
+    <div class="card-body">
+      <h3>${v.name}</h3>
+      <div class="specs">${v.specs.map(s => `<span>${s}</span>`).join("")}</div>
+      <div class="price-row">
+        <div>
+          <div class="price">${inr(rent(v))}<small> /day</small></div>
+          <div class="onroad">On-road price ${inr(v.onroad)}</div>
+        </div>
+        <a class="book" target="_blank" rel="noopener" href="${waLink(`Hi SaltyRides! Is the ${v.name} available? I'd like to book it.`)}">Book<svg><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </article>`).join("");
+
+// Carousel
+const dotsEl = document.getElementById("dots");
+const visible = () => [...track.querySelectorAll(".card:not(.hide)")];
+function buildDots(){
+  dotsEl.innerHTML = visible().map((_, i) => `<button aria-label="Go to ride ${i + 1}" data-i="${i}"></button>`).join("");
+  dotsEl.querySelectorAll("button").forEach(b => b.onclick = () => goTo(+b.dataset.i));
+  syncDots();
+}
+function goTo(i){
+  const cards = visible(); if (!cards.length) return;
+  i = (i + cards.length) % cards.length;
+  track.scrollTo({ left: cards[i].offsetLeft - track.offsetLeft, behavior: "smooth" });
+}
+function current(){
+  const cards = visible(); let best = 0, d = Infinity;
+  cards.forEach((c, i) => { const x = Math.abs(c.offsetLeft - track.offsetLeft - track.scrollLeft); if (x < d) { d = x; best = i; } });
+  return best;
+}
+function syncDots(){
+  const i = current();
+  dotsEl.querySelectorAll("button").forEach((b, j) => b.classList.toggle("on", j === i));
+}
+const atEnd = () => track.scrollLeft + track.clientWidth >= track.scrollWidth - 8;
+document.getElementById("next").onclick = () => atEnd() ? goTo(0) : goTo(current() + 1);
+document.getElementById("prev").onclick = () => goTo(current() - 1);
+track.addEventListener("scroll", () => requestAnimationFrame(syncDots), { passive: true });
+
+let timer;
+const stop = () => clearInterval(timer);
+const play = () => { stop(); timer = setInterval(() => atEnd() ? goTo(0) : goTo(current() + 1), 4000); };
+["mouseenter", "touchstart"].forEach(e => track.addEventListener(e, stop, { passive: true }));
+["mouseleave", "touchend"].forEach(e => track.addEventListener(e, play, { passive: true }));
+
+// Filters
+function setFilter(f){
+  document.querySelectorAll(".filters button").forEach(b => b.classList.toggle("on", b.dataset.f === f));
+  track.querySelectorAll(".card").forEach(c => c.classList.toggle("hide", f !== "all" && c.dataset.type !== f));
+  track.scrollTo({ left: 0 }); buildDots(); play();
+}
+document.querySelectorAll(".filters button").forEach(btn => btn.onclick = () => setFilter(btn.dataset.f));
+document.querySelectorAll("[data-jump]").forEach(a => a.addEventListener("click", () => setFilter(a.dataset.jump)));
+buildDots(); play();
+
+// Nav background + reveal on scroll
+const nav = document.getElementById("nav");
+addEventListener("scroll", () => nav.classList.toggle("scrolled", scrollY > 40), { passive: true });
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+</script>
+</body>
+</html>
